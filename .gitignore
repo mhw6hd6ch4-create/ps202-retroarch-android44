@@ -1,0 +1,6 @@
+*.jks
+cores/android-ndk-*.zip
+cores/src/
+cores/out/
+launcher/*.apk
+*.idsig

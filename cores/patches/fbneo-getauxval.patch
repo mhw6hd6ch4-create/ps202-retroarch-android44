@@ -1,0 +1,13 @@
+diff --git a/src/dep/libs/lib7z/CpuArch.c b/src/dep/libs/lib7z/CpuArch.c
+index 6e02551..6ff19e6 100644
+--- a/src/dep/libs/lib7z/CpuArch.c
++++ b/src/dep/libs/lib7z/CpuArch.c
+@@ -886,7 +886,7 @@ static unsigned long MY_getauxval(int aux)
+   return val;
+ }
+ #else
+-#define MY_getauxval  getauxval
++#define MY_getauxval(x)  0UL /* Android 4.4: no getauxval */
+   #if defined __has_include
+   #if __has_include (<asm/hwcap.h>)
+ #include <asm/hwcap.h>

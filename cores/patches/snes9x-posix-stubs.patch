@@ -1,0 +1,14 @@
+diff --git a/libretro/libretro-common/vfs/vfs_implementation.c b/libretro/libretro-common/vfs/vfs_implementation.c
+index b81fbfd..dab586f 100644
+--- a/libretro/libretro-common/vfs/vfs_implementation.c
++++ b/libretro/libretro-common/vfs/vfs_implementation.c
+@@ -6616,3 +6616,9 @@ int retro_vfs_closedir_impl(libretro_vfs_implementation_dir *rdir)
+    free(rdir);
+    return ret;
+ }
++
++/* Android 4.4 (API < 21) lacks these; they are only optimisation hints, so no-op stubs are safe */
++#if defined(__ANDROID__) && __ANDROID_API__ < 21
++int posix_fadvise(int fd, off_t offset, off_t len, int advice) { (void)fd; (void)offset; (void)len; (void)advice; return 0; }
++int posix_fallocate(int fd, off_t offset, off_t len) { (void)fd; (void)offset; (void)len; return 0; }
++#endif
